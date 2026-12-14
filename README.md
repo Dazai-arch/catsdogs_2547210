@@ -194,3 +194,4 @@ kubectl scale deployment catsdogs --replicas=0
 kubectl scale deployment catsdogs --replicas=4
 ```
 Screenshot: CatsDogsHighCPU firing; CatsDogsDown firing; Notification on webhook.site; Dashboard during the incident and after recovery
+Feature update 
