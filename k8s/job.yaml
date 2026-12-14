@@ -1,0 +1,12 @@
+apiVersion: batch/v1
+kind: Job
+metadata: { name: catsdogs-check }
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: check
+          image: DOCKERUSER/catsdogs:v1
+          command: ["node", "-e", "fetch('http://catsdogs/health').then(r=>r.text()).then(console.log).catch(e=>{console.error(e);process.exit(1)})"]

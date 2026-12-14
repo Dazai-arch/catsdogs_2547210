@@ -1,0 +1,40 @@
+# kube-prometheus-stack: Prometheus scrape config, alert rules, Alertmanager
+prometheus:
+  additionalServiceMonitors:
+    - name: catsdogs
+      selector:
+        matchLabels: { app: catsdogs }
+      namespaceSelector:
+        matchNames: [default]
+      endpoints:
+        - { port: http, path: /metrics, interval: 15s }
+additionalPrometheusRulesMap:
+  catsdogs-rules:
+    groups:
+      - name: catsdogs
+        rules:
+          - alert: CatsDogsDown
+            expr: kube_deployment_status_replicas_available{namespace="default",deployment="catsdogs"} == 0
+            for: 1m
+            labels: { severity: critical, team: ops }
+            annotations: { summary: "Cats vs Dogs has no available pods" }
+          - alert: CatsDogsHighCPU
+            expr: sum by (pod) (rate(container_cpu_usage_seconds_total{namespace="default",pod=~"catsdogs-.*",container="app"}[2m])) > 0.2
+            for: 1m
+            labels: { severity: warning, team: ops }
+            annotations: { summary: "Pod {{ $labels.pod }} CPU above 0.2 cores" }
+alertmanager:
+  config:
+    route:
+      receiver: "null"
+      group_by: [alertname]
+      group_wait: 10s
+      routes:
+        - receiver: ops
+          matchers: ['team="ops"']
+    receivers:
+      - name: "null"
+      - name: ops
+        webhook_configs:
+          - url: "https://webhook.site/REPLACE-WITH-YOUR-ID"
+            send_resolved: true

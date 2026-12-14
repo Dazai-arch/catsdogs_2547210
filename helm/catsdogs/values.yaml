@@ -1,0 +1,3 @@
+replicaCount: 2
+image: DOCKERUSER/catsdogs:v1
+title: "Cats vs Dogs (Helm)"

@@ -1,0 +1,23 @@
+services:
+  web:
+    build: .
+    image: DOCKERUSER/catsdogs:v1
+    ports: ["3000:3000"]
+    environment:
+      MONGO_URL: mongodb://mongo:27017/catsdogs
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks: [appnet]
+  mongo:
+    image: mongo:7
+    volumes: [mongodata:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 10
+    networks: [appnet]
+networks:
+  appnet:
+volumes:
+  mongodata:

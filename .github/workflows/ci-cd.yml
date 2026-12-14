@@ -1,0 +1,42 @@
+name: CI-CD
+on:
+  push:
+    branches: [main, 'feature/**']
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+        working-directory: app
+      - run: npm run build
+        working-directory: app
+      - run: npm test
+        working-directory: app
+      - run: docker build -t catsdogs:test .
+  publish:
+    needs: build-test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - run: |
+          IMAGE=${{ secrets.DOCKERHUB_USERNAME }}/catsdogs
+          TAG=1.0.${{ github.run_number }}
+          docker build --build-arg VERSION=$TAG -t $IMAGE:$TAG -t $IMAGE:latest .
+          docker push $IMAGE:$TAG
+          docker push $IMAGE:latest
+  deploy:
+    needs: publish
+    if: vars.DEPLOY == 'true'
+    runs-on: self-hosted   # your laptop, which can reach minikube
+    steps:
+      - run: kubectl set image deployment/catsdogs app=${{ secrets.DOCKERHUB_USERNAME }}/catsdogs:1.0.${{ github.run_number }}
+      - run: kubectl rollout status deployment/catsdogs --timeout=180s
+      - run: kubectl get deployments,pods -o wide
