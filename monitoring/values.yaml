@@ -36,5 +36,5 @@ alertmanager:
       - name: "null"
       - name: ops
         webhook_configs:
-          - url: "https://webhook.site/REPLACE-WITH-YOUR-ID"
+          - url: "https://webhook.site/bac39c79-062b-42c9-a080-00fb59b0b6c6"
             send_resolved: true

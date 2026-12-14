@@ -1,7 +1,5 @@
 # Cats vs Dogs DevOps project
 
-## Setup (do this first; not a question)
-
 ### Install and configure
 
 ```bash
@@ -56,7 +54,6 @@ docker push yourname/catsdogs:v1
 docker build --build-arg VERSION=v2 -t yourname/catsdogs:v2 .
 docker push yourname/catsdogs:v2
 ```
-Screenshot: Build and push output; Docker Hub tags page
 
 ### Docker Compose with MongoDB, network and volume
 
@@ -69,7 +66,6 @@ docker volume ls
 docker compose down
 docker compose up -d
 ```
-Screenshot: docker compose ps; Network and volume list; App in browser before and after restart
 
 ## Question 1.a: Kubernetes deployment
 
@@ -83,7 +79,6 @@ kubectl get deployments
 kubectl get svc
 kubectl describe deployment catsdogs
 ```
-Screenshot: get pods and get deployments; describe output showing limits and requests
 
 ### 4. Scale from two to four replicas
 
@@ -91,7 +86,6 @@ Screenshot: get pods and get deployments; describe output showing limits and req
 kubectl scale deployment catsdogs --replicas=4
 kubectl get pods
 ```
-Screenshot: Scaling command and four pods
 
 ### 5-6. Rolling update and verification
 
@@ -115,7 +109,6 @@ kubectl get jobs
 kubectl get cronjobs
 kubectl logs job/catsdogs-check
 ```
-Screenshot: get jobs, get cronjobs, job log
 
 ### 3-4. ConfigMap and Secret
 
@@ -125,7 +118,6 @@ kubectl describe secret catsdogs-secret
 kubectl exec deploy/catsdogs -- printenv APP_TITLE
 kubectl exec deploy/catsdogs -- sh -c 'test -n "$DB_PASSWORD" && echo "DB_PASSWORD is set"'
 ```
-Screenshot: ConfigMap, Secret description (value hidden) and env check
 
 ### 5. Helm install and upgrade
 
@@ -136,12 +128,10 @@ helm list -n helmdemo
 helm history webdemo -n helmdemo
 kubectl port-forward -n helmdemo svc/webdemo 8081:80
 ```
-Screenshot: helm list and helm history; Browser showing the updated title
 
 ## Question 2.a: CI/CD pipeline
 
 ### Self-hosted runner and automatic deployment
-Run this after Question 1.a, with minikube running.
 
 ```bash
 # GitHub > Settings > Actions > Runners > New self-hosted runner
@@ -194,3 +184,5 @@ kubectl scale deployment catsdogs --replicas=0
 kubectl scale deployment catsdogs --replicas=4
 ```
 Screenshot: CatsDogsHighCPU firing; CatsDogsDown firing; Notification on webhook.site; Dashboard during the incident and after recovery
+Feature update 
+Feature update 

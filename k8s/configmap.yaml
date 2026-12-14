@@ -2,4 +2,4 @@ apiVersion: v1
 kind: ConfigMap
 metadata: { name: catsdogs-config }
 data:
-  APP_TITLE: "Cats vs Dogs on Kubernetes"
+  APP_TITLE: "Cats vs Dogs on Kubernetes - 2547210"
