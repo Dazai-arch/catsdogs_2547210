@@ -4,7 +4,7 @@ const { MongoClient } = require('mongodb');
 
 const app = express();
 const VERSION = process.env.APP_VERSION || 'v1';
-const TITLE = process.env.APP_TITLE || 'Cats vs Dogs';
+const TITLE = process.env.APP_TITLE || 'Cats vs Dogs Voting';
 const memory = { cats: 0, dogs: 0 };
 let votes; // MongoDB collection, only when MONGO_URL is set
 
